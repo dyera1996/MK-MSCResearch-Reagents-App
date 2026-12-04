@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MK MSC Reagents & Prep</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-top">
+            <div>
+                <h1>🧪 MK MSC Reagents</h1>
+                <div class="sub">Requirements & Solution Preparation</div>
+            </div>
+            <button id="btn-edit-mode" class="btn-toggle" onclick="toggleEditMode()">🔒 View Mode</button>
+        </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+        <button data-tab="list" class="active">🛒 Requirements</button>
+        <button data-tab="prep">🧪 Prep Guide</button>
+        <button data-tab="data">💾 Data</button>
+    </nav>
+
+    <main>
+        <!-- TAB 1: SHOPPING LIST -->
+        <section id="tab-list" class="tab active">
+            <div class="card">
+                <div class="card-head">
+                    <h2>Compact Requirements List</h2>
+                    <button class="btn-reset edit-only" onclick="resetTable('req')">↺ Reset Table</button>
+                </div>
+                <p class="muted edit-only" style="margin-top:0">Click any text to edit. Use buttons to add/remove items.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="tbl">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Item</th>
+                                <th>Quantity</th>
+                                <th>Purpose</th>
+                                <th class="edit-col" style="width: 40px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-req">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <button class="btn-add edit-only" onclick="addRow('req')">+ Add Row</button>
+            </div>
+        </section>
+
+        <!-- TAB 2: PREPARATION GUIDE -->
+        <section id="tab-prep" class="tab">
+            <div class="card">
+                <div class="card-head">
+                    <h2>Solution Preparation Guide</h2>
+                    <button class="btn-reset edit-only" onclick="resetTable('prep')">↺ Reset Table</button>
+                </div>
+                <p class="muted edit-only" style="margin-top:0">Click any text to edit. Use buttons to add/remove items.
+                </p>
+
+                <div class="warning-box">
+                    ⚠️ <b>Rule:</b> Always add acid to alcohol, never the other way around.
+                </div>
+
+                <div class="table-wrap">
+                    <table class="tbl">
+                        <thead>
+                            <tr>
+                                <th>Solution</th>
+                                <th>Target Vol.</th>
+                                <th>Recipe / Instructions</th>
+                                <th class="edit-col" style="width: 40px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-prep">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <button class="btn-add edit-only" onclick="addRow('prep')">+ Add Row</button>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-top:0;font-size:1rem">💡 Jar Setup Reminder (21 Total)</h3>
+                <ul class="muted" style="line-height:1.6;padding-left:20px">
+                    <li><b>5 Fixation Jars:</b> A (1m), B (10m), C (15m), D (1hr), E (24hr)</li>
+                    <li><b>5 Empty Jars:</b> For holding slides after fixation</li>
+                    <li><b>11 Staining Jars:</b> Label them 1 to 11 (or reuse clean water jars)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- TAB 3: DATA (EXPORT/IMPORT/RESET) -->
+        <section id="tab-data" class="tab">
+            <div class="card">
+                <h2>Export &amp; Backup</h2>
+                <p class="muted" style="margin-top:0">Use this to move your customized lists between devices (Phone ↔
+                    PC).</p>
+
+                <div class="row" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:15px;">
+                    <button class="btn btn-primary" onclick="exportJSON()"
+                        style="flex:1; background:var(--accent); color:#fff; border:0; padding:10px; border-radius:8px; font-weight:600; cursor:pointer;">⬇
+                        Backup (JSON)</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()"
+                        style="flex:1; background:#f1f5f9; color:#334155; border:1px solid var(--line); padding:10px; border-radius:8px; font-weight:600; cursor:pointer;">⬆
+                        Restore (JSON)</button>
+                    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+                </div>
+            </div>
+
+            <div class="card" style="border-color: #fca5a5;">
+                <h2 style="color: #991b1b; margin-top:0;">Danger Zone</h2>
+                <p class="muted" style="margin-top:0">This will permanently delete any custom rows you added or text you
+                    changed, and bring back the original lists.</p>
+                <button onclick="resetAllDefaults()"
+                    style="background:#dc2626; color:#fff; border:0; padding:10px 16px; border-radius:8px; font-weight:600; cursor:pointer; width: 100%; margin-top: 5px;">🗑️
+                    Reset ALL Tables to Defaults</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
